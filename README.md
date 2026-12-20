@@ -1,3 +1,4 @@
+**Live results:** https://harini-ctrl.github.io/support-inbox-triage/
 # Support inbox triage
 
 This local Python tool redacts sensitive numbers, groups service emails by exact ticket ID and explains each routing decision. It creates one English draft per eligible ticket for agent approval and sends nothing.
