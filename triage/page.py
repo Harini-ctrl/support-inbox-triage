@@ -15,27 +15,23 @@ h2{margin:2rem 0 .75rem}
 strong{display:block;font-size:1.18rem;margin:.5rem 0}
 small,header p{color:#435d6c}
 table{width:100%;border-spacing:0;text-align:left;overflow:hidden;font-size:.9rem}
-th,td{padding:.7rem;border-bottom:1px solid #e1e9ec;vertical-align:top;overflow-wrap:anywhere}
+th,td{padding:.7rem;border-bottom:1px solid #e1e9ec;vertical-align:top;word-break:normal;overflow-wrap:normal}
 th{background:#203e50;color:white}
 tr:last-child td{border:0}
 td:first-child,td:nth-child(2){font-weight:600}
-.urgent td:nth-child(2){color:#a1252b;background:#fff0ee}
-.today td:nth-child(2){color:#844500;background:#fff5da}
-.normal td:nth-child(2){color:#196556}
+.queue-scroll{overflow-x:auto}
+#queue th,#queue td{white-space:nowrap}
+#queue td[data-label="Subject"]{white-space:normal;min-width:13rem}
+#queue td[data-label="Reason"]{white-space:normal;min-width:16rem}
+.badge{display:inline-block;border-radius:999px;padding:.12rem .6rem;font-size:.8rem;font-weight:650}
+.urgent .badge{color:#a1252b;background:#ffe3e3}
+.today .badge{color:#844500;background:#ffedbb}
+.normal .badge{color:#12613e;background:#dcf6e7}
 #reasons{max-width:850px}
 #reasons td:first-child{width:5rem;text-align:center}
 #reasons td+td{font-weight:400}
 article{margin-bottom:1rem;max-width:850px}
 article p{margin-top:.5rem}
-@media(max-width:1150px){
-#queue,#queue tbody,#queue tr{display:block}
-#queue{border:0;background:none}
-#queue thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-#queue tr{background:white;border:1px solid #d9e2e6;border-radius:12px;margin-bottom:1rem;overflow:hidden}
-#queue td{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.5rem;padding:.4rem .8rem;border:0}
-#queue td:before{content:attr(data-label);color:#435d6c;font-weight:500}
-#queue td:nth-child(3){font-weight:700}
-}
 """
 
 
@@ -54,6 +50,7 @@ def render_page(summary, note, reasons, headers, queue, replies):
         parts.append(f'<tr><td>{count}</td><td>{escape(reason)}</td></tr>')
     parts.extend([
         '</tbody></table><h2 id="agents">Agent queue</h2>',
+        '<div class="queue-scroll" tabindex="0" role="region" aria-labelledby="agents">',
         '<table id="queue" aria-labelledby="agents"><thead><tr>',
         ''.join(f'<th scope="col">{escape(h)}</th>' for h in headers),
         '</tr></thead><tbody>',
@@ -61,9 +58,12 @@ def render_page(summary, note, reasons, headers, queue, replies):
     for row in queue:
         parts.append(f'<tr class="{escape(row[1])}">')
         for label, value in zip(headers, row):
-            parts.append(f'<td data-label="{escape(label)}">{escape(value)}</td>')
+            content = escape(value)
+            if label == "Priority":
+                content = f'<span class="badge">{content}</span>'
+            parts.append(f'<td data-label="{escape(label)}">{content}</td>')
         parts.append('</tr>')
-    parts.append('</tbody></table><h2 id="drafts">Drafts awaiting approval</h2>')
+    parts.append('</tbody></table></div><h2 id="drafts">Drafts awaiting approval</h2>')
     for label, reply in replies:
         parts.append(f'<article><h3>{escape(label)}</h3><p>{escape(reply)}</p></article>')
     parts.append('</main></body></html>')

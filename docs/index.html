@@ -14,27 +14,23 @@ h2{margin:2rem 0 .75rem}
 strong{display:block;font-size:1.18rem;margin:.5rem 0}
 small,header p{color:#435d6c}
 table{width:100%;border-spacing:0;text-align:left;overflow:hidden;font-size:.9rem}
-th,td{padding:.7rem;border-bottom:1px solid #e1e9ec;vertical-align:top;overflow-wrap:anywhere}
+th,td{padding:.7rem;border-bottom:1px solid #e1e9ec;vertical-align:top;word-break:normal;overflow-wrap:normal}
 th{background:#203e50;color:white}
 tr:last-child td{border:0}
 td:first-child,td:nth-child(2){font-weight:600}
-.urgent td:nth-child(2){color:#a1252b;background:#fff0ee}
-.today td:nth-child(2){color:#844500;background:#fff5da}
-.normal td:nth-child(2){color:#196556}
+.queue-scroll{overflow-x:auto}
+#queue th,#queue td{white-space:nowrap}
+#queue td[data-label="Subject"]{white-space:normal;min-width:13rem}
+#queue td[data-label="Reason"]{white-space:normal;min-width:16rem}
+.badge{display:inline-block;border-radius:999px;padding:.12rem .6rem;font-size:.8rem;font-weight:650}
+.urgent .badge{color:#a1252b;background:#ffe3e3}
+.today .badge{color:#844500;background:#ffedbb}
+.normal .badge{color:#12613e;background:#dcf6e7}
 #reasons{max-width:850px}
 #reasons td:first-child{width:5rem;text-align:center}
 #reasons td+td{font-weight:400}
 article{margin-bottom:1rem;max-width:850px}
 article p{margin-top:.5rem}
-@media(max-width:1150px){
-#queue,#queue tbody,#queue tr{display:block}
-#queue{border:0;background:none}
-#queue thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-#queue tr{background:white;border:1px solid #d9e2e6;border-radius:12px;margin-bottom:1rem;overflow:hidden}
-#queue td{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.5rem;padding:.4rem .8rem;border:0}
-#queue td:before{content:attr(data-label);color:#435d6c;font-weight:500}
-#queue td:nth-child(3){font-weight:700}
-}
 </style></head><body>
 <header><small>Sample run on 24 invented emails. Nothing is sent automatically.</small>
 <h1>Support inbox</h1><strong>24 emails · 18 need human review · 5 drafts cover 6 emails</strong><p>Snapshot 2026-12-11T07:00:00+05:30. Verify schedules before approval. Nothing was sent.</p></header>
@@ -57,12 +53,13 @@ article p{margin-top:.5rem}
 <tr><td>1</td><td>Request outside visit status</td></tr>
 <tr><td>1</td><td>Only microwave ticket may relate to burning smell report m11. Verify customer identity</td></tr>
 </tbody></table><h2 id="agents">Agent queue</h2>
+<div class="queue-scroll" tabindex="0" role="region" aria-labelledby="agents">
 <table id="queue" aria-labelledby="agents"><thead><tr>
 <th scope="col">ID</th><th scope="col">Priority</th><th scope="col">Subject</th><th scope="col">Language</th><th scope="col">Category</th><th scope="col">Ticket</th><th scope="col">Status</th><th scope="col">Route</th><th scope="col">Reason</th><th scope="col">Related</th>
 </tr></thead><tbody>
 <tr class="urgent">
 <td data-label="ID">m03</td>
-<td data-label="Priority">urgent</td>
+<td data-label="Priority"><span class="badge">urgent</span></td>
 <td data-label="Subject">washing machine leaking AGAIN</td>
 <td data-label="Language">English</td>
 <td data-label="Category">complaint</td>
@@ -74,7 +71,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="urgent">
 <td data-label="ID">m11</td>
-<td data-label="Priority">urgent</td>
+<td data-label="Priority"><span class="badge">urgent</span></td>
 <td data-label="Subject">Burning smell from the microwave</td>
 <td data-label="Language">English</td>
 <td data-label="Category">safety</td>
@@ -86,7 +83,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="urgent">
 <td data-label="ID">m20</td>
-<td data-label="Priority">urgent</td>
+<td data-label="Priority"><span class="badge">urgent</span></td>
 <td data-label="Subject">Wrong technician behaviour</td>
 <td data-label="Language">English</td>
 <td data-label="Category">complaint</td>
@@ -98,7 +95,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="urgent">
 <td data-label="ID">m24</td>
-<td data-label="Priority">urgent</td>
+<td data-label="Priority"><span class="badge">urgent</span></td>
 <td data-label="Subject">service request</td>
 <td data-label="Language">Hinglish</td>
 <td data-label="Category">status</td>
@@ -110,7 +107,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="today">
 <td data-label="ID">m01</td>
-<td data-label="Priority">today</td>
+<td data-label="Priority"><span class="badge">today</span></td>
 <td data-label="Subject">Where is my technician?</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -122,7 +119,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="today">
 <td data-label="ID">m07</td>
-<td data-label="Priority">today</td>
+<td data-label="Priority"><span class="badge">today</span></td>
 <td data-label="Subject">Re: Where is my technician?</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -134,7 +131,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="today">
 <td data-label="ID">m13</td>
-<td data-label="Priority">today</td>
+<td data-label="Priority"><span class="badge">today</span></td>
 <td data-label="Subject">Cancel my service request</td>
 <td data-label="Language">English</td>
 <td data-label="Category">cancellation</td>
@@ -146,7 +143,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="today">
 <td data-label="ID">m15</td>
-<td data-label="Priority">today</td>
+<td data-label="Priority"><span class="badge">today</span></td>
 <td data-label="Subject">Re: Re: Where is my technician?</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -158,7 +155,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m02</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Refund</td>
 <td data-label="Language">English</td>
 <td data-label="Category">refund</td>
@@ -170,7 +167,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m04</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">technician kab aayega</td>
 <td data-label="Language">Hinglish</td>
 <td data-label="Category">status</td>
@@ -182,7 +179,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m05</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Status of my service request</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -194,7 +191,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m06</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Invoice 2291 – payment reminder</td>
 <td data-label="Language">English</td>
 <td data-label="Category">non_customer</td>
@@ -206,7 +203,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m08</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Warranty claim documents</td>
 <td data-label="Language">English</td>
 <td data-label="Category">other</td>
@@ -218,7 +215,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m09</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">When will my service happen</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -230,7 +227,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m10</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Status</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -242,7 +239,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m12</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Service request status</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -254,7 +251,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m14</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Status update needed</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -266,7 +263,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m16</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Partnership</td>
 <td data-label="Language">English</td>
 <td data-label="Category">non_customer</td>
@@ -278,7 +275,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m17</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Technician visit</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -290,7 +287,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m18</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Refund status KH-77960</td>
 <td data-label="Language">English</td>
 <td data-label="Category">refund</td>
@@ -302,7 +299,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m19</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Status</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -314,7 +311,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m21</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Service date?</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -326,7 +323,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m22</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Status please</td>
 <td data-label="Language">English</td>
 <td data-label="Category">status</td>
@@ -338,7 +335,7 @@ article p{margin-top:.5rem}
 </tr>
 <tr class="normal">
 <td data-label="ID">m23</td>
-<td data-label="Priority">normal</td>
+<td data-label="Priority"><span class="badge">normal</span></td>
 <td data-label="Subject">Geyser installation</td>
 <td data-label="Language">English</td>
 <td data-label="Category">other</td>
@@ -348,7 +345,7 @@ article p{margin-top:.5rem}
 <td data-label="Reason">Request outside visit status</td>
 <td data-label="Related">—</td>
 </tr>
-</tbody></table><h2 id="drafts">Drafts awaiting approval</h2>
+</tbody></table></div><h2 id="drafts">Drafts awaiting approval</h2>
 <article><h3>m05</h3><p>[DRAFT for agent approval] Hello, our records as of 7:00 AM on 11 December 2026 show your visit for SR-40087 is scheduled for Saturday, 12 December, 2:00–5:00 PM IST. Please let us know if you need help.</p></article>
 <article><h3>m09</h3><p>[DRAFT for agent approval] Hello, our records as of 7:00 AM on 11 December 2026 show your visit for SR-40155 is scheduled for Tuesday, 15 December, 10:00 AM–1:00 PM IST. Please let us know if you need help.</p></article>
 <article><h3>m17</h3><p>[DRAFT for agent approval] Hello, our records as of 7:00 AM on 11 December 2026 show your visit for SR-40144 is scheduled for Saturday, 12 December, 2:00–5:00 PM IST. Please let us know if you need help.</p></article>
