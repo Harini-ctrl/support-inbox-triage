@@ -1,0 +1,283 @@
+[
+  {
+    "id": "m01",
+    "subject": "Where is my technician?",
+    "category": "status",
+    "ticket_id": "SR-40112",
+    "ticket_status": "scheduled",
+    "route": "human_review",
+    "reason": "Possible missed visit or unresolved follow-up",
+    "draft_reply": null,
+    "related_emails": [
+      "m07",
+      "m15"
+    ]
+  },
+  {
+    "id": "m02",
+    "subject": "Refund",
+    "category": "refund",
+    "ticket_id": null,
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "No refund record in service export",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m03",
+    "subject": "washing machine leaking AGAIN",
+    "category": "complaint",
+    "ticket_id": "SR-39877",
+    "ticket_status": "closed",
+    "route": "human_review",
+    "reason": "Legal or forum threat with unresolved complaint",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m04",
+    "subject": "technician kab aayega",
+    "category": "status",
+    "ticket_id": "SR-40130",
+    "ticket_status": "unassigned",
+    "route": "human_review",
+    "reason": "No confirmed visit — unassigned",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m05",
+    "subject": "Status of my service request",
+    "category": "status",
+    "ticket_id": "SR-40087",
+    "ticket_status": "scheduled",
+    "route": "auto_draft",
+    "reason": "Scheduled visit confirmed in snapshot",
+    "draft_reply": "[DRAFT for agent approval] Hello, our records as of 2026-12-11T07:00:00+05:30 show your visit for SR-40087 is scheduled for 2026-12-12, 14:00-17:00 IST. Please let us know if you need help.",
+    "related_emails": []
+  },
+  {
+    "id": "m06",
+    "subject": "Invoice 2291 – payment reminder",
+    "category": "non_customer",
+    "ticket_id": null,
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "Vendor or sales correspondence",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m07",
+    "subject": "Re: Where is my technician?",
+    "category": "status",
+    "ticket_id": "SR-40112",
+    "ticket_status": "scheduled",
+    "route": "human_review",
+    "reason": "Possible missed visit or unresolved follow-up",
+    "draft_reply": null,
+    "related_emails": [
+      "m01",
+      "m15"
+    ]
+  },
+  {
+    "id": "m08",
+    "subject": "Warranty claim documents",
+    "category": "other",
+    "ticket_id": "SR-40141",
+    "ticket_status": "awaiting_documents",
+    "route": "human_review",
+    "reason": "Sensitive warranty documents",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m09",
+    "subject": "When will my service happen",
+    "category": "status",
+    "ticket_id": "SR-40155",
+    "ticket_status": "scheduled",
+    "route": "auto_draft",
+    "reason": "Scheduled visit confirmed in snapshot",
+    "draft_reply": "[DRAFT for agent approval] Hello, our records as of 2026-12-11T07:00:00+05:30 show your visit for SR-40155 is scheduled for 2026-12-15, 10:00-13:00 IST. Please let us know if you need help.",
+    "related_emails": []
+  },
+  {
+    "id": "m10",
+    "subject": "Status",
+    "category": "status",
+    "ticket_id": "SR-40102",
+    "ticket_status": "awaiting_part",
+    "route": "human_review",
+    "reason": "No confirmed visit — awaiting_part",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m11",
+    "subject": "Burning smell from the microwave",
+    "category": "safety",
+    "ticket_id": null,
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "Urgent safety report — escalate immediately",
+    "draft_reply": null,
+    "related_emails": [
+      "m24"
+    ]
+  },
+  {
+    "id": "m12",
+    "subject": "Service request status",
+    "category": "status",
+    "ticket_id": "SR-40099",
+    "ticket_status": "scheduled",
+    "route": "auto_draft",
+    "reason": "Covered by shared draft on m22",
+    "draft_reply": null,
+    "related_emails": [
+      "m22"
+    ]
+  },
+  {
+    "id": "m13",
+    "subject": "Cancel my service request",
+    "category": "cancellation",
+    "ticket_id": "SR-40126",
+    "ticket_status": "scheduled",
+    "route": "human_review",
+    "reason": "Cancellation requires agent action",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m14",
+    "subject": "Status update needed",
+    "category": "status",
+    "ticket_id": "SR-4011",
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "Missing, ambiguous or unmatched ticket ID",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m15",
+    "subject": "Re: Re: Where is my technician?",
+    "category": "status",
+    "ticket_id": "SR-40112",
+    "ticket_status": "scheduled",
+    "route": "human_review",
+    "reason": "Possible missed visit or unresolved follow-up",
+    "draft_reply": null,
+    "related_emails": [
+      "m01",
+      "m07"
+    ]
+  },
+  {
+    "id": "m16",
+    "subject": "Partnership",
+    "category": "non_customer",
+    "ticket_id": null,
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "Vendor or sales correspondence",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m17",
+    "subject": "Technician visit",
+    "category": "status",
+    "ticket_id": "SR-40144",
+    "ticket_status": "scheduled",
+    "route": "auto_draft",
+    "reason": "Scheduled visit confirmed in snapshot",
+    "draft_reply": "[DRAFT for agent approval] Hello, our records as of 2026-12-11T07:00:00+05:30 show your visit for SR-40144 is scheduled for 2026-12-12, 14:00-17:00 IST. Please let us know if you need help.",
+    "related_emails": []
+  },
+  {
+    "id": "m18",
+    "subject": "Refund status KH-77960",
+    "category": "refund",
+    "ticket_id": null,
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "No refund record in service export",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m19",
+    "subject": "Status",
+    "category": "status",
+    "ticket_id": "SR-40118",
+    "ticket_status": "scheduled",
+    "route": "auto_draft",
+    "reason": "Scheduled visit confirmed in snapshot",
+    "draft_reply": "[DRAFT for agent approval] Hello, our records as of 2026-12-11T07:00:00+05:30 show your visit for SR-40118 is scheduled for 2026-12-13, 10:00-13:00 IST. Please let us know if you need help.",
+    "related_emails": []
+  },
+  {
+    "id": "m20",
+    "subject": "Wrong technician behaviour",
+    "category": "complaint",
+    "ticket_id": "SR-40093",
+    "ticket_status": "closed",
+    "route": "human_review",
+    "reason": "Investigate cash demand on closed ticket",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m21",
+    "subject": "Service date?",
+    "category": "status",
+    "ticket_id": "SR-40160",
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "Missing, ambiguous or unmatched ticket ID",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m22",
+    "subject": "Status please",
+    "category": "status",
+    "ticket_id": "SR-40099",
+    "ticket_status": "scheduled",
+    "route": "auto_draft",
+    "reason": "Scheduled visit confirmed in snapshot",
+    "draft_reply": "[DRAFT for agent approval] Hello, our records as of 2026-12-11T07:00:00+05:30 show your visit for SR-40099 is scheduled for 2026-12-12, 10:00-13:00 IST. Please let us know if you need help.",
+    "related_emails": [
+      "m12"
+    ]
+  },
+  {
+    "id": "m23",
+    "subject": "Geyser installation",
+    "category": "other",
+    "ticket_id": null,
+    "ticket_status": null,
+    "route": "human_review",
+    "reason": "Request outside visit status",
+    "draft_reply": null,
+    "related_emails": []
+  },
+  {
+    "id": "m24",
+    "subject": "service request",
+    "category": "status",
+    "ticket_id": "SR-40133",
+    "ticket_status": "scheduled",
+    "route": "human_review",
+    "reason": "Only microwave ticket may relate to burning smell report m11. Verify customer identity",
+    "draft_reply": null,
+    "related_emails": [
+      "m11"
+    ]
+  }
+]
